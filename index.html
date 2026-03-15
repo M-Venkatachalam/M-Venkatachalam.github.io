@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE4;
+    --sand-dark: #EDE4D3;
+    --clay: #C4845A;
+    --clay-dark: #A3633A;
+    --bark: #3B2A1A;
+    --bark-light: #6B4F35;
+    --moss: #7A8C6A;
+    --moss-light: #B5C4A0;
+    --cream: #FDFAF5;
+    --text: #2C1F12;
+    --text-mid: #6B5340;
+    --text-light: #9C836A;
+    --border: rgba(60,40,20,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 56px;
+    background: rgba(253,250,245,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(60,40,20,0.08); }
+  .nav-name {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--bark);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--clay); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 56px 80px;
+    gap: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 70% 50%, rgba(196,132,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero-name {
+    font-family: 'Lora', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 24px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .hero-bio {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px;
+    background: var(--clay);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--clay-dark); transform: translateY(-1px); }
+  .hero-cta-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px;
+    border: 1.5px solid var(--clay);
+    color: var(--clay);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-left: 14px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta-ghost:hover { background: var(--clay); color: #fff; }
+
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo-frame {
+    width: 420px; height: 520px;
+    border-radius: 240px 240px 180px 180px;
+    overflow: hidden;
+    position: relative;
+    background: var(--sand);
+    box-shadow: 0 32px 80px rgba(60,40,20,0.18);
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+    background: linear-gradient(160deg, var(--sand) 0%, var(--sand-dark) 100%);
+  }
+  .hero-photo-placeholder svg { opacity: 0.3; }
+  .hero-photo-placeholder span {
+    font-size: 13px; color: var(--text-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 40px; left: -20px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 8px 32px rgba(60,40,20,0.1);
+    display: flex; align-items: center; gap: 12px;
+    white-space: nowrap;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); flex-shrink: 0; }
+  .hero-badge-text { font-size: 13px; color: var(--text-mid); font-weight: 400; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 96px 56px; }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 56px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--sand); }
+  .timeline { position: relative; max-width: 760px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    display: flex; gap: 32px;
+    padding-left: 16px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--clay);
+    border: 3px solid var(--sand);
+    box-shadow: 0 0 0 1px var(--clay);
+    flex-shrink: 0;
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+  .tl-dot.moss { background: var(--moss); box-shadow: 0 0 0 1px var(--moss); }
+  .tl-content { flex: 1; }
+  .tl-date {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .tl-role {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 4px;
+  }
+  .tl-company {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--clay);
+    margin-bottom: 10px;
+  }
+  .tl-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tl-tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(60,40,20,0.07);
+    color: var(--bark-light);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .edu-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    background: var(--cream);
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .edu-card:hover { box-shadow: 0 12px 40px rgba(60,40,20,0.1); transform: translateY(-3px); }
+  .edu-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+  .edu-degree {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 6px;
+  }
+  .edu-school { font-size: 14px; color: var(--clay); font-weight: 500; margin-bottom: 6px; }
+  .edu-year { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+  .edu-note { font-size: 14px; line-height: 1.65; color: var(--text-mid); font-weight: 300; }
+
+  /* ── VOLUNTEER ── */
+  #volunteer { background: var(--sand); }
+  .vol-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .vol-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .vol-card:hover { box-shadow: 0 10px 32px rgba(60,40,20,0.1); transform: translateY(-2px); }
+  .vol-header { display: flex; align-items: flex-start; gap: 14px; }
+  .vol-icon-box {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(122,140,106,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .vol-title { font-family: 'Lora', serif; font-size: 16px; font-weight: 600; color: var(--bark); }
+  .vol-org { font-size: 13px; color: var(--moss); font-weight: 500; margin-top: 2px; }
+  .vol-period { font-size: 12px; color: var(--text-light); letter-spacing: 0.06em; }
+  .vol-desc { font-size: 14px; line-height: 1.65; color: var(--text-mid); font-weight: 300; }
+
+  /* ── INTERESTS ── */
+  #interests { background: var(--cream); }
+  .interests-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .interests-text .int-item { margin-bottom: 32px; }
+  .int-label { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .int-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--clay); }
+  .int-name { font-family: 'Lora', serif; font-size: 19px; font-weight: 600; color: var(--bark); }
+  .int-desc { font-size: 15px; line-height: 1.7; color: var(--text-mid); font-weight: 300; }
+  .interests-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .int-photo {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--sand);
+    aspect-ratio: 3/4;
+  }
+  .int-photo:first-child { aspect-ratio: 4/3; grid-column: span 2; }
+  .int-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .int-photo-ph {
+    width: 100%; height: 100%;
+    min-height: 160px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+    background: var(--sand-dark);
+  }
+  .int-photo-ph span { font-size: 11px; color: var(--text-light); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--sand); }
+  .gallery-intro { max-width: 560px; margin-bottom: 56px; }
+  .masonry {
+    columns: 3;
+    column-gap: 16px;
+  }
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--sand-dark);
+    position: relative;
+    cursor: pointer;
+  }
+  .masonry-item:hover .photo-overlay { opacity: 1; }
+  .masonry-item img { width: 100%; display: block; }
+  .masonry-ph {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+    padding: 40px 20px;
+    background: var(--sand-dark);
+  }
+  .masonry-ph span { font-size: 11px; color: var(--text-light); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+  .photo-overlay {
+    position: absolute; inset: 0;
+    background: rgba(59,42,26,0.5);
+    display: flex; align-items: flex-end;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .photo-caption { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bark); }
+  #contact .section-label { color: var(--moss-light); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-subtitle { color: rgba(253,250,245,0.65); max-width: 480px; }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid rgba(253,250,245,0.12);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--cream);
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .contact-link:hover { background: rgba(253,250,245,0.08); border-color: rgba(253,250,245,0.24); }
+  .contact-link-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(196,132,90,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-link-icon svg { fill: var(--clay); }
+  .contact-note {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(253,250,245,0.55);
+    line-height: 1.7;
+    margin-top: 24px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    border-top: 1px solid rgba(253,250,245,0.08);
+    padding: 28px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 13px; color: rgba(253,250,245,0.35); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(20,10,5,0.92);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .lightbox.open { opacity: 1; pointer-events: all; }
+  .lightbox img { max-width: 88vw; max-height: 88vh; border-radius: 12px; object-fit: contain; }
+  .lightbox-close {
+    position: fixed; top: 24px; right: 32px;
+    font-size: 32px; color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: #fff; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.hidden {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .reveal.hidden.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; }
+    .hero-visual { display: none; }
+    section { padding: 72px 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .interests-layout { grid-template-columns: 1fr; }
+    .masonry { columns: 2; }
+    footer { flex-direction: column; gap: 8px; padding: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <span class="nav-name">Venkatachalam M.</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Hello, I'm</p>
+    <h1 class="hero-name">Venkatachalam<br><em>Mallikeswaran</em></h1>
+    <p class="hero-bio">Data Analyst who loves turning messy data into clear stories. From solar power research in Chennai to AI labs at Penn State — I bring curiosity, precision, and a genuine care for the people my work impacts.</p>
+    <div>
+      <a href="#experience" class="hero-cta">My Journey ↓</a>
+      <a href="#contact" class="hero-cta-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo-frame">
+      <!-- Replace src below with your photo URL or local path -->
+      <!-- <img src="your-photo.jpg" alt="Your Name"> -->
+      <div class="hero-photo-placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="12" fill="#3B2A1A"/>
+          <path d="M6 58c0-14.36 11.64-26 26-26s26 11.64 26 26" fill="#3B2A1A"/>
+        </svg>
+        <span>Your Photo Here</span>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <div class="hero-badge-text">Open to new opportunities · 814-769-6741</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Path</div>
+  <h2 class="section-title">Where I've Been</h2>
+  <p class="section-subtitle">A journey through the roles and experiences that have shaped how I think and work.</p>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-date">May 2025 — Present</div>
+        <div class="tl-role">Data Management Associate</div>
+        <div class="tl-company">Access Information Management</div>
+        <div class="tl-desc">Ingesting and indexing 1K–5K+ client records daily into Databricks-based pipelines — with 99%+ metadata accuracy and a 25–30% drop in downstream corrections. I also improved audit traceability by 20% through standardised chain-of-custody workflows that made reconciliation far less painful for everyone downstream.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">ETL/ELT</span>
+          <span class="tl-tag">Databricks</span>
+          <span class="tl-tag">Data Quality</span>
+          <span class="tl-tag">Metadata</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-1">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-date">Jan 2024 — May 2025</div>
+        <div class="tl-role">Research Assistant — Modeling & Simulation</div>
+        <div class="tl-company">Human-Centered AI Lab · Penn State University</div>
+        <div class="tl-desc">Built Python pipelines to parse 10,000+ timestamped JSON action logs into clean, analysis-ready tables. My regression and EDA work improved simulation accuracy by 15%, and I authored data dictionaries that kept the whole team aligned on what our numbers actually meant.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Python</span>
+          <span class="tl-tag">EDA</span>
+          <span class="tl-tag">Regression Analysis</span>
+          <span class="tl-tag">Data Modeling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-2">
+      <div class="tl-dot moss"></div>
+      <div class="tl-content">
+        <div class="tl-date">Jun 2021 — Jun 2023</div>
+        <div class="tl-role">Research Assistant</div>
+        <div class="tl-company">Center for Nonlinear Research · Chennai Institute of Technology</div>
+        <div class="tl-desc">Analysed 500K+ solar power generation records to uncover nonlinear patterns buried in noisy signal data. Built 10+ Python scripts for processing and visualisation — it was here I truly fell in love with the detective work of finding meaning in large, messy datasets.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Python</span>
+          <span class="tl-tag">Time-Series Analysis</span>
+          <span class="tl-tag">Signal Processing</span>
+          <span class="tl-tag">Data Visualisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academics</div>
+  <h2 class="section-title">How I Learned</h2>
+  <p class="section-subtitle">The institutions and programs that challenged and shaped my thinking.</p>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Master of Science in Computer Science</div>
+      <div class="edu-school">Pennsylvania State University</div>
+      <div class="edu-year">2023 – 2025 · University Park, PA</div>
+      <div class="edu-note">Focused on data systems, AI, and human-computer interaction. Worked closely with the Human-Centered AI Lab — where research stopped being abstract and became genuinely meaningful to me.</div>
+    </div>
+
+    <div class="edu-card reveal reveal-delay-1">
+      <div class="edu-icon">🏛️</div>
+      <div class="edu-degree">Bachelor of Engineering in Computer Science</div>
+      <div class="edu-school">Anna University · Chennai Institute of Technology</div>
+      <div class="edu-year">2018 – 2022 · Chennai, India</div>
+      <div class="edu-note">Where my love for data began — through solar energy research, nonlinear systems, and countless hours of Python. Chennai shaped how I think about problems: methodically, curiously, and always with an eye for what the data is really saying.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="section-label">Giving Back</div>
+  <h2 class="section-title">Community & Volunteering</h2>
+  <p class="section-subtitle">Work I've done because it matters — the causes and communities I care about.</p>
+
+  <div class="vol-list">
+    <div class="vol-card reveal">
+      <div class="vol-header">
+        <div class="vol-icon-box">🐍</div>
+        <div>
+          <div class="vol-title">Python Coding Mentor</div>
+          <div class="vol-org">UTD × Chennai Institute of Technology</div>
+        </div>
+      </div>
+      <div class="vol-period">May – Aug 2022 · 100-Day Program</div>
+      <div class="vol-desc">Mentored high school students in Python, logical thinking, and problem-solving as part of a 100-day coding program jointly run by UT Dallas and CIT. What made it special was the diversity — some students had never written a line of code, others were already building things. Meeting each of them where they were, and watching that "aha!" moment happen, is something I genuinely treasure.</div>
+    </div>
+
+    <div class="vol-card reveal reveal-delay-1">
+      <div class="vol-header">
+        <div class="vol-icon-box">🍱</div>
+        <div>
+          <div class="vol-title">Meal Pack Volunteer</div>
+          <div class="vol-org">Feed My Starving Children (FMSC)</div>
+        </div>
+      </div>
+      <div class="vol-period">2024 – 2025 · State College, PA</div>
+      <div class="vol-desc">Joined hundreds of volunteers at the Centre Region Meal Pack events to hand-pack nutritious meals for children facing food insecurity worldwide. In 2025 alone, our event packed 163,296 meals — destined for partners in Honduras, South Sudan, Ukraine, and Zambia. Two sessions, same warmth every time.</div>
+    </div>
+
+    <div class="vol-card reveal reveal-delay-2">
+      <div class="vol-header">
+        <div class="vol-icon-box">🦁</div>
+        <div>
+          <div class="vol-title">Volunteer Staff</div>
+          <div class="vol-org">Penn State Lion Pantry</div>
+        </div>
+      </div>
+      <div class="vol-period">2023 – 2025 · Penn State University</div>
+      <div class="vol-desc">Worked operations at the Lion Pantry — Penn State's free, student-run food pantry dedicated to erasing food insecurity on campus. I handled checkouts, deliveries, restocking, and inventory. Having personally benefited from the Pantry's support, volunteering here felt less like an obligation and more like coming full circle. Giving back to a community that gave to me.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-label">Beyond Work</div>
+  <h2 class="section-title">What Makes Me, Me</h2>
+  <div class="interests-layout">
+    <div class="interests-text">
+      <div class="int-item reveal">
+        <div class="int-label"><div class="int-dot"></div><div class="int-name">Interest One</div></div>
+        <div class="int-desc">Tell the story of this passion — how it started, what you love about it, and where it has taken you. This is your chance to be human and relatable.</div>
+      </div>
+      <div class="int-item reveal reveal-delay-1">
+        <div class="int-label"><div class="int-dot"></div><div class="int-name">Interest Two</div></div>
+        <div class="int-desc">Another dimension of who you are. What do you do when you're not working? Travel, music, cooking, sport — tell us in your own voice.</div>
+      </div>
+      <div class="int-item reveal reveal-delay-2">
+        <div class="int-label"><div class="int-dot"></div><div class="int-name">Interest Three</div></div>
+        <div class="int-desc">People connect with people who have depth. Share what genuinely excites you outside of professional life.</div>
+      </div>
+    </div>
+    <div class="interests-gallery reveal">
+      <div class="int-photo">
+        <!-- <img src="interest-photo-1.jpg" alt=""> -->
+        <div class="int-photo-ph"><span>Photo 1</span></div>
+      </div>
+      <div class="int-photo">
+        <!-- <img src="interest-photo-2.jpg" alt=""> -->
+        <div class="int-photo-ph"><span>Photo 2</span></div>
+      </div>
+      <div class="int-photo">
+        <!-- <img src="interest-photo-3.jpg" alt=""> -->
+        <div class="int-photo-ph"><span>Photo 3</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-intro">
+    <div class="section-label">Moments</div>
+    <h2 class="section-title">A Life in Photos</h2>
+    <p class="section-subtitle">A visual journal — places I've been, people I've worked with, and moments worth remembering.</p>
+  </div>
+
+  <div class="masonry">
+    <!-- Replace each placeholder div with <img src="..." alt="caption"> inside .masonry-item -->
+    <div class="masonry-item reveal" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:80px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 1</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+
+    <div class="masonry-item reveal reveal-delay-1" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:60px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 2</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+
+    <div class="masonry-item reveal reveal-delay-2" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:100px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 3</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+
+    <div class="masonry-item reveal" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:70px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 4</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+
+    <div class="masonry-item reveal reveal-delay-1" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:90px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 5</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+
+    <div class="masonry-item reveal reveal-delay-2" onclick="openLightbox(this)">
+      <div class="masonry-ph" style="padding:55px 20px">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="22" rx="3" stroke="#9C836A" stroke-width="1.2"/><circle cx="16" cy="17" r="5" stroke="#9C836A" stroke-width="1.2"/><path d="M11 6l2-3h6l2 3" stroke="#9C836A" stroke-width="1.2"/></svg>
+        <span>Photo Caption 6</span>
+      </div>
+      <div class="photo-overlay"><span class="photo-caption">Add a caption here</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Say Hello</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="section-subtitle">Whether it's a new opportunity, a collaboration, or just a conversation — I'd love to hear from you.</p>
+  <div class="contact-inner">
+    <div class="contact-links">
+      <a href="/cdn-cgi/l/email-protection#c9a4bfaca7a2a8bda8aaa1a8a5a8a4e7f9fe89aea4a8a0a5e7aaa6a4" class="contact-link">
+        <div class="contact-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <span class="__cf_email__" data-cfemail="600d16050e0b0114010308010c010d4e505720070d01090c4e030f0d">[email&#160;protected]</span>
+      </a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">
+        <div class="contact-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </div>
+        LinkedIn Profile
+      </a>
+      <a href="https://github.com/M-Venkatachalam" target="_blank" class="contact-link">
+        <div class="contact-link-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+        </div>
+        github.com/M-Venkatachalam
+      </a>
+    </div>
+    <div>
+      <p class="contact-note">"The best connections happen when two people share what truly matters to them — let's start there."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Venkatachalam Mallikeswaran · Built with care</p>
+  <p>Designed to tell a human story</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">×</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll animations — add hidden first, then reveal on scroll
+  const allReveal = document.querySelectorAll('.reveal');
+  allReveal.forEach(el => el.classList.add('hidden'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  allReveal.forEach(el => observer.observe(el));
+
+  // Nav scroll style
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle(
